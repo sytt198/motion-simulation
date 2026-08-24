@@ -20,6 +20,13 @@ describe("SophiLab landing page", () => {
     expect(screen.getByRole("button", { name: /联合实验平台/ }).style.backgroundImage).toContain("/images/04.jpg");
   });
 
+  it("uses the DCS image for the flight-simulation scene", () => {
+    render(<LandingPage />);
+
+    const flightScene = screen.getByRole("heading", { name: "飞行模拟" }).closest("article");
+    expect(flightScene?.querySelector<HTMLElement>(".scene-image")?.style.backgroundImage).toContain("/images/DCS.png");
+  });
+
   it("keeps the hero headline visible on a mobile viewport", () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, value: 390 });
     render(<LandingPage />);

@@ -30,7 +30,7 @@ const systems = [
     number: "01",
     title: "飞行模拟",
     text: "从旋翼机到固定翼座舱，以多通道视景、操纵负荷与运动线索还原真实飞行任务。",
-    image: simulatorImage,
+    image: heroImage,
   },
   {
     number: "02",
