@@ -15,7 +15,7 @@ describe("SophiLab landing page", () => {
   it("uses the supplied laboratory photographs for the platform choices", () => {
     render(<LandingPage />);
 
-    expect(screen.getByRole("button", { name: /紧凑型单人座舱/ }).style.backgroundImage).toContain("/images/02.jpg");
+    expect(screen.getByRole("button", { name: /紧凑型单人座舱/ }).style.backgroundImage).toContain("/images/05.jpg");
     expect(screen.getByRole("button", { name: /全尺度研究舱/ }).style.backgroundImage).toContain("/images/03.jpg");
     expect(screen.getByRole("button", { name: /联合实验平台/ }).style.backgroundImage).toContain("/images/04.jpg");
   });
@@ -25,5 +25,11 @@ describe("SophiLab landing page", () => {
     render(<LandingPage />);
 
     expect(screen.getByRole("heading", { name: /为科研而生的沉浸式运动模拟平台/ })).not.toHaveStyle({ opacity: "0" });
+  });
+
+  it("labels the motion base as a configurable two-to-six degree-of-freedom platform", () => {
+    render(<LandingPage />);
+
+    expect(screen.getByRole("heading", { name: /2-6自由度，精准复现/ })).toBeInTheDocument();
   });
 });
