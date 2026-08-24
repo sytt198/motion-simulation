@@ -14,7 +14,7 @@ button { font: inherit; }
 .nav-cta { display: inline-flex; gap: 8px; align-items: center; background: #eef2f5; color: #07101e; border-radius: 999px; padding: 10px 15px; font-weight: 700; }
 .menu-button { display: none; background: transparent; color: white; border: 0; cursor: pointer; }
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; position: relative; isolation: isolate; padding-top: 130px; padding-bottom: 55px; }
-.hero-visual { position: absolute; inset: 0; z-index: -2; background: url("/images/sophilab-hero.png") center/cover no-repeat; }
+.hero-visual { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; background-repeat: no-repeat; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5,10,17,.97) 0%, rgba(5,10,17,.79) 35%, rgba(5,10,17,.15) 76%), linear-gradient(0deg, rgba(5,10,17,.68), transparent 38%); }
 .hero-content { width: 100%; max-width: 1240px; }.hero-intro, .overline { margin: 0 0 20px; color: #8cb8ff; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }.hero h1 { max-width: 1120px; margin: 0; font-size: clamp(3.1rem, 6.2vw, 6.8rem); letter-spacing: -.075em; line-height: .94; font-weight: 600; }

@@ -18,29 +18,32 @@ import {
   X,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { staticAssetPath } from "../lib/static-asset-path";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const heroImage = staticAssetPath("/images/sophilab-hero.png");
 
 const systems = [
   {
     number: "01",
     title: "飞行模拟",
     text: "从旋翼机到固定翼座舱，以多通道视景、操纵负荷与运动线索还原真实飞行任务。",
-    image: "/images/sophilab-hero.png",
+    image: heroImage,
   },
   {
     number: "02",
     title: "驾驶模拟",
     text: "面向智能网联、驾驶行为与人因研究，在可控实验条件中复现复杂道路场景。",
-    image: "/images/sophilab-hero.png",
+    image: heroImage,
   },
 ];
 
 const process = ["研究目标", "运动边界", "感知系统", "集成验证"];
 const platformChoices = [
-  { title: "紧凑型单人座舱", description: "空间效率优先，快速进入研究。", image: "/images/02.jpg", position: "center" },
-  { title: "全尺度研究舱", description: "高保真任务与专业操纵界面。", image: "/images/03.jpg", position: "center" },
-  { title: "联合实验平台", description: "面向人、车、机与环境的复杂协同。", image: "/images/04.jpg", position: "center 42%" },
+  { title: "紧凑型单人座舱", description: "空间效率优先，快速进入研究。", image: staticAssetPath("/images/02.jpg"), position: "center" },
+  { title: "全尺度研究舱", description: "高保真任务与专业操纵界面。", image: staticAssetPath("/images/03.jpg"), position: "center" },
+  { title: "联合实验平台", description: "面向人、车、机与环境的复杂协同。", image: staticAssetPath("/images/04.jpg"), position: "center 42%" },
 ];
 
 export default function LandingPage() {
@@ -143,7 +146,7 @@ export default function LandingPage() {
       </header>
 
       <section id="top" className="hero section-pad">
-        <div className="hero-visual" aria-hidden="true" />
+        <div className="hero-visual" style={{ backgroundImage: `url(${heroImage})` }} aria-hidden="true" />
         <div className="hero-content">
           <p className="hero-reveal hero-intro">运动模拟系统 / 高校实验室解决方案</p>
           <h1 className="hero-reveal">为科研而生的<br />沉浸式运动<span className="mobile-break"><br /></span>模拟平台</h1>
@@ -188,7 +191,7 @@ export default function LandingPage() {
             <p className="card-copy">让研究对象感知到完整而一致的任务世界。</p>
           </article>
           <article className="bento-card bento-lab">
-            <div className="lab-image" aria-hidden="true" />
+            <div className="lab-image" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,20,35,.98), rgba(8,20,35,.3)), url(${heroImage})` }} aria-hidden="true" />
             <div className="lab-copy"><p className="card-index">实验室尺度</p><h3>从单人座舱到多模态联合实验。</h3><a href="#delivery">查看定制交付 <ArrowUpRight size={16} /></a></div>
           </article>
         </div>
