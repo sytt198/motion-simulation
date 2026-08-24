@@ -24,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const heroImage = staticAssetPath("/images/DCS.png");
 const simulatorImage = staticAssetPath("/images/sophilab-hero.png");
+const motionGif = staticAssetPath("/images/simulator-loop-2x-optimized.gif");
 
 const systems = [
   {
@@ -171,10 +172,10 @@ export default function LandingPage() {
         </div>
         <div className="bento-grid" aria-label="SophiLab 平台能力">
           <article className="bento-card bento-motion">
+            <img className="motion-media" src={motionGif} alt="2-6自由度运动模拟平台演示" />
             <div className="card-icon"><MoveUpRight size={21} /></div>
             <div><p className="card-index">运动底座</p><h3>2-6自由度，<br />精准复现</h3></div>
             <p className="card-copy">行程、载荷、速度与加速度围绕具体任务模型匹配，让关键运动线索被准确感知。</p>
-            <div className="motion-orbit" aria-hidden="true"><span /><span /><span /></div>
           </article>
           <article className="bento-card bento-control">
             <div className="card-icon"><Cpu size={21} /></div>

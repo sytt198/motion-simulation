@@ -39,4 +39,12 @@ describe("SophiLab landing page", () => {
 
     expect(screen.getByRole("heading", { name: /2-6自由度，精准复现/ })).toBeInTheDocument();
   });
+
+  it("uses the cropped simulator GIF in the motion-base card", () => {
+    render(<LandingPage />);
+
+    expect(screen.getByRole("img", { name: "2-6自由度运动模拟平台演示" }).getAttribute("src")).toContain(
+      "/images/simulator-loop-2x-optimized.gif",
+    );
+  });
 });
