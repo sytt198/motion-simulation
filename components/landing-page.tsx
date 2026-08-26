@@ -22,22 +22,81 @@ import { staticAssetPath } from "../lib/static-asset-path";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const heroImage = staticAssetPath("/images/DCS.png");
+const heroImage = staticAssetPath("/images/simulator-loop-2x-optimized.gif");
+const dcsImage = staticAssetPath("/images/DCS.png");
 const simulatorImage = staticAssetPath("/images/sophilab-hero.png");
-const motionGif = staticAssetPath("/images/simulator-loop-2x-optimized.gif");
+const staticCarImage = staticAssetPath("/images/静态模拟器.jpg");
+const flightSimulatorImage = staticAssetPath("/images/飞行模拟器.jpg");
 
 const systems = [
   {
     number: "01",
     title: "飞行模拟",
     text: "从旋翼机到固定翼座舱，以多通道视景、操纵负荷与运动线索还原真实飞行任务。",
-    image: heroImage,
+    image: dcsImage,
   },
   {
     number: "02",
     title: "驾驶模拟",
     text: "面向智能网联、驾驶行为与人因研究，在可控实验条件中复现复杂道路场景。",
     image: simulatorImage,
+  },
+];
+
+const simulatorGroups = [
+  {
+    number: "01",
+    title: "动态汽车模拟器",
+    image: dcsImage,
+    motionTitle: "2-6自由度，\n精准复现",
+    motionCopy: "通过车辆动力学、运动平台与道路场景的实时闭环，复现加速、制动、转向与路面扰动。",
+    controlLabel: "实时闭环",
+    controlTitle: "车辆动力学与运动线索同步",
+    controlCopy: "将整车模型、运动控制与道路事件组织为可重复的驾驶实验。",
+    dataLabel: "实验数据",
+    dataTitle: "车辆动力学 / 操纵响应数据",
+    dataCopy: "采集方向盘转角、踏板输入、车速、横纵向加速度与车辆轨迹。",
+    perceptionLabel: "人因观测",
+    perceptionTitle: "注视分布、反应时间与工作负荷",
+    perceptionCopy: "用于评估驾驶员在复杂工况下的感知、决策与操纵表现。",
+    detailTitle: "动态道路任务与事件注入",
+    detailCopy: "支持场景触发、风险事件与多传感器同步记录。",
+  },
+  {
+    number: "02",
+    title: "静态汽车模拟器",
+    image: staticCarImage,
+    motionTitle: "静态座舱，\n高保真任务",
+    motionCopy: "在稳定、可控的座舱环境中开展驾驶行为、交互界面与人因实验。",
+    controlLabel: "任务编排",
+    controlTitle: "道路场景与驾驶任务可复现",
+    controlCopy: "按实验脚本配置交通流、天气、路线与车载交互任务。",
+    dataLabel: "实验数据",
+    dataTitle: "视线行为 / 反应时间数据",
+    dataCopy: "记录眼动、注视点、操作时序、反应时与车道保持表现。",
+    perceptionLabel: "行为评估",
+    perceptionTitle: "驾驶策略与交互可用性",
+    perceptionCopy: "量化信息提示、辅助驾驶功能与界面对驾驶行为的影响。",
+    detailTitle: "可控驾驶行为与 HMI 研究",
+    detailCopy: "适用于用户体验、驾驶分心与智能座舱交互验证。",
+  },
+  {
+    number: "03",
+    title: "飞行模拟器",
+    image: flightSimulatorImage,
+    motionTitle: "飞行动力学，\n任务级复现",
+    motionCopy: "围绕飞行阶段、操纵负荷与座舱视景，构建高保真飞行任务环境。",
+    controlLabel: "任务耦合",
+    controlTitle: "飞行动力学与航电接口集成",
+    controlCopy: "将飞行模型、座舱操纵、视景与实验设备统一接入研究流程。",
+    dataLabel: "实验数据",
+    dataTitle: "飞行姿态 / 操纵负荷数据",
+    dataCopy: "同步记录姿态、航迹、控制输入、仪表扫描与系统状态。",
+    perceptionLabel: "机组人因",
+    perceptionTitle: "程序执行、态势感知与工作负荷",
+    perceptionCopy: "支持飞行员训练、机组协同与复杂工况下的行为分析。",
+    detailTitle: "从座舱程序到飞行任务验证",
+    detailCopy: "面向固定翼、旋翼与新型飞行器的研究场景定制。",
   },
 ];
 
@@ -100,14 +159,6 @@ export default function LandingPage() {
         );
       });
 
-      ScrollTrigger.create({
-        trigger: ".scenario-stage",
-        start: "top 18%",
-        end: "bottom 75%",
-        pin: ".scenario-title",
-        pinSpacing: false,
-      });
-
       gsap.fromTo(
         ".reveal-copy span",
         { opacity: 0.14 },
@@ -140,7 +191,7 @@ export default function LandingPage() {
           <a href="#platforms" onClick={closeMenu}>平台能力</a>
           <a href="#scenarios" onClick={closeMenu}>应用场景</a>
           <a href="#delivery" onClick={closeMenu}>定制交付</a>
-          <a className="nav-cta" href="#contact" onClick={closeMenu}>预约咨询 <ArrowUpRight size={15} /></a>
+          <a className="nav-cta" href="#contact" onClick={closeMenu}>联系我们 <ArrowUpRight size={15} /></a>
         </nav>
         <button className="menu-button" type="button" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "关闭菜单" : "打开菜单"}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -150,16 +201,16 @@ export default function LandingPage() {
       <section id="top" className="hero section-pad">
         <div className="hero-visual" style={{ backgroundImage: `url(${heroImage})` }} aria-hidden="true" />
         <div className="hero-content">
-          <p className="hero-reveal hero-intro">运动模拟系统 / 高校实验室解决方案</p>
-          <h1 className="hero-reveal">为科研而生的<br />沉浸式运动<span className="mobile-break"><br /></span>模拟平台</h1>
-          <p className="hero-reveal hero-lede">把飞行与驾驶任务，转化为可重复、<span className="mobile-break"><br /></span>可量化、可扩展的实验环境。</p>
+          <p className="hero-reveal hero-intro">动态汽车 · 静态汽车 · 飞行模拟 / 高校实验室解决方案</p>
+          <h1 className="hero-reveal">为科研而生的<br />多场景<span className="mobile-break"><br /></span>模拟平台</h1>
+          <p className="hero-reveal hero-lede">覆盖动态汽车、静态汽车与飞行模拟，构建可重复、<span className="mobile-break"><br /></span>可量化、可扩展的实验环境。</p>
           <div className="hero-reveal hero-actions">
-            <a className="button button-light" href="#contact">预约方案咨询 <ArrowDownRight size={18} /></a>
+            <a className="button button-light" href="#contact">联系我们 <ArrowDownRight size={18} /></a>
             <a className="button button-ghost" href="#platforms">探索平台能力 <ChevronRight size={18} /></a>
           </div>
         </div>
         <div className="hero-footer hero-reveal">
-          <span>面向航空航天 · 交通运输 · 人因工程 · 智能驾驶</span>
+          <span>面向人因工程、车辆工程、航空航天、自动化、智能驾驶</span>
           <span className="scroll-note">向下探索 <ArrowDownRight size={16} /></span>
         </div>
       </section>
@@ -170,32 +221,43 @@ export default function LandingPage() {
           <h2>从运动控制到实验数据，<br />每一层都为研究服务。</h2>
           <p>按研究假设组织硬件、软件与感知系统，不以固定产品限制实验边界。</p>
         </div>
-        <div className="bento-grid" aria-label="SophiLab 平台能力">
-          <article className="bento-card bento-motion">
-            <img className="motion-media" src={motionGif} alt="2-6自由度运动模拟平台演示" />
-            <div className="card-icon"><MoveUpRight size={21} /></div>
-            <div><p className="card-index">运动底座</p><h3>2-6自由度，<br />精准复现</h3></div>
-            <p className="card-copy">行程、载荷、速度与加速度围绕具体任务模型匹配，让关键运动线索被准确感知。</p>
-          </article>
-          <article className="bento-card bento-control">
-            <div className="card-icon"><Cpu size={21} /></div>
-            <div><p className="card-index">控制架构</p><h3>开放接口，接入既有研究栈。</h3></div>
-            <p className="card-copy">支持模型、场景引擎、传感器与数据采集系统的模块化集成。</p>
-          </article>
-          <article className="bento-card bento-data">
-            <div className="card-icon"><Network size={21} /></div>
-            <div><p className="card-index">同步采集</p><h3>多源数据<br />同一时轴</h3></div>
-            <div className="data-bars" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-          </article>
-          <article className="bento-card bento-visual">
-            <div className="card-icon"><Gauge size={21} /></div>
-            <div><p className="card-index">真实感知</p><h3>视景、音响、操纵负荷</h3></div>
-            <p className="card-copy">让研究对象感知到完整而一致的任务世界。</p>
-          </article>
-          <article className="bento-card bento-lab">
-            <div className="lab-image" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,20,35,.98), rgba(8,20,35,.3)), url(${simulatorImage})` }} aria-hidden="true" />
-            <div className="lab-copy"><p className="card-index">实验室尺度</p><h3>从单人座舱到多模态联合实验。</h3><a href="#delivery">查看定制交付 <ArrowUpRight size={16} /></a></div>
-          </article>
+        <div className="simulator-groups">
+          {simulatorGroups.map((simulator) => (
+            <section className="simulator-group" key={simulator.title} aria-labelledby={`simulator-${simulator.number}`}>
+              <div className="simulator-group-heading">
+                <p>模拟器 {simulator.number}</p>
+                <h3 id={`simulator-${simulator.number}`}>{simulator.title}</h3>
+              </div>
+              <div className="bento-grid" aria-label={`${simulator.title} 平台能力`}>
+                <article className="bento-card bento-motion">
+                  <img className="motion-media" src={simulator.image} alt={`${simulator.title} 平台`} />
+                  <div className="card-icon"><MoveUpRight size={21} /></div>
+                  <div><p className="card-index">平台形态</p><h3>{simulator.motionTitle.split("\n").map((line, index) => <span key={line}>{line}{index === 0 && <br />}</span>)}</h3></div>
+                  <p className="card-copy">{simulator.motionCopy}</p>
+                </article>
+                <article className="bento-card bento-control">
+                  <div className="card-icon"><Cpu size={21} /></div>
+                  <div><p className="card-index">{simulator.controlLabel}</p><h3>{simulator.controlTitle}</h3></div>
+                  <p className="card-copy">{simulator.controlCopy}</p>
+                </article>
+                <article className="bento-card bento-data">
+                  <div className="card-icon"><Network size={21} /></div>
+                  <div><p className="card-index">{simulator.dataLabel}</p><h3>{simulator.dataTitle}</h3></div>
+                  <p className="card-copy">{simulator.dataCopy}</p>
+                  <div className="data-bars" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+                </article>
+                <article className="bento-card bento-visual">
+                  <div className="card-icon"><Gauge size={21} /></div>
+                  <div><p className="card-index">{simulator.perceptionLabel}</p><h3>{simulator.perceptionTitle}</h3></div>
+                  <p className="card-copy">{simulator.perceptionCopy}</p>
+                </article>
+                <article className="bento-card bento-lab">
+                  <div className="lab-image" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,20,35,.98), rgba(8,20,35,.3)), url(${simulator.image})` }} aria-hidden="true" />
+                  <div className="lab-copy"><p className="card-index">研究任务</p><h3>{simulator.detailTitle}</h3><p>{simulator.detailCopy}</p><a href="#delivery">查看定制交付 <ArrowUpRight size={16} /></a></div>
+                </article>
+              </div>
+            </section>
+          ))}
         </div>
       </section>
 
@@ -251,7 +313,7 @@ export default function LandingPage() {
         <p className="overline">开始协作</p>
         <h2>把你的研究目标，<br />带到运动之中。</h2>
         <p>告诉我们研究方向、现有条件和理想实验场景，SophiLab 团队将在一个工作日内联系你。</p>
-        <a className="button button-light" href="mailto:hello@sophilab.cn">预约方案咨询 <ArrowUpRight size={18} /></a>
+        <a className="button button-light" href="mailto:bobwu@profabx.com">联系我们 bobwu@profabx.com <ArrowUpRight size={18} /></a>
       </section>
 
       <footer className="footer"><div className="brand"><span className="brand-mark"><Crosshair size={18} /></span><span>SophiLab</span></div><p>Motion simulation for academic research.</p><a href="#top">回到顶部 <ArrowUpRight size={15} /></a></footer>
