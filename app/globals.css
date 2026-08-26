@@ -56,3 +56,18 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { max-width: 1120px; margin: 0; font-si
 .motion-orbit::before, .motion-orbit::after, .motion-orbit span { border-color: rgba(0, 47, 167, .34); }
 .motion-orbit span:nth-child(1) { background: var(--blue); }
 .contact .overline, .contact > p:not(.overline), .bento-data .card-copy { color: white; }
+
+/* Each simulator keeps Klein blue as the shared accent, while moving it to a distinct right-hand card. */
+.simulator-group .bento-control, .simulator-group .bento-data, .simulator-group .bento-visual { color: #0a1424; }
+.simulator-group .bento-control { background: #d8dfe6; }
+.simulator-group .bento-data { background: #c6d0da; }
+.simulator-group .bento-visual { background: #e7ebee; }
+.simulator-group .bento-accent { background: var(--blue); color: white; }
+.simulator-group .bento-data:not(.bento-accent) .card-copy { color: #445267; }
+.simulator-group .bento-data:not(.bento-accent) .data-bars i { background: var(--blue); }
+.simulator-theme-dynamic .bento-control { background: #dce3e9; }
+.simulator-theme-dynamic .bento-visual { background: #bfc9d3; }
+.simulator-theme-static .bento-data { background: #b9c4ce; }
+.simulator-theme-static .bento-visual { background: #e4e8eb; }
+.simulator-theme-flight .bento-control { background: #c9d2da; }
+.simulator-theme-flight .bento-data { background: #dce2e7; }

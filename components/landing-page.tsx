@@ -4,16 +4,20 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  Activity,
   ArrowDownRight,
   ArrowUpRight,
   ChevronRight,
-  Cpu,
+  Compass,
+  Eye,
   Gauge,
   Menu,
+  Monitor,
   MoveUpRight,
-  Network,
   Plane,
+  Radar,
   Route,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useRef, useState } from "react";
@@ -62,6 +66,11 @@ const simulatorGroups = [
     perceptionCopy: "用于评估驾驶员在复杂工况下的感知、决策与操纵表现。",
     detailTitle: "动态道路任务与事件注入",
     detailCopy: "支持场景触发、风险事件与多传感器同步记录。",
+    theme: "dynamic",
+    accentCard: "data",
+    controlIcon: Route,
+    dataIcon: Gauge,
+    perceptionIcon: Activity,
   },
   {
     number: "02",
@@ -80,6 +89,11 @@ const simulatorGroups = [
     perceptionCopy: "量化信息提示、辅助驾驶功能与界面对驾驶行为的影响。",
     detailTitle: "可控驾驶行为与 HMI 研究",
     detailCopy: "适用于用户体验、驾驶分心与智能座舱交互验证。",
+    theme: "static",
+    accentCard: "control",
+    controlIcon: Monitor,
+    dataIcon: Eye,
+    perceptionIcon: SlidersHorizontal,
   },
   {
     number: "03",
@@ -98,6 +112,11 @@ const simulatorGroups = [
     perceptionCopy: "支持飞行员训练、机组协同与复杂工况下的行为分析。",
     detailTitle: "从座舱程序到飞行任务验证",
     detailCopy: "面向固定翼、旋翼与新型飞行器的研究场景定制。",
+    theme: "flight",
+    accentCard: "perception",
+    controlIcon: Radar,
+    dataIcon: Plane,
+    perceptionIcon: Compass,
   },
 ];
 
@@ -223,8 +242,13 @@ export default function LandingPage() {
           <p>按研究假设组织硬件、软件与感知系统，不以固定产品限制实验边界。</p>
         </div>
         <div className="simulator-groups">
-          {simulatorGroups.map((simulator) => (
-            <section className="simulator-group" key={simulator.title} aria-labelledby={`simulator-${simulator.number}`}>
+          {simulatorGroups.map((simulator) => {
+            const ControlIcon = simulator.controlIcon;
+            const DataIcon = simulator.dataIcon;
+            const PerceptionIcon = simulator.perceptionIcon;
+
+            return (
+            <section className={`simulator-group simulator-theme-${simulator.theme}`} key={simulator.title} aria-labelledby={`simulator-${simulator.number}`}>
               <div className="simulator-group-heading">
                 <p>模拟器 {simulator.number}</p>
                 <h3 id={`simulator-${simulator.number}`}>{simulator.title}</h3>
@@ -236,19 +260,19 @@ export default function LandingPage() {
                   <div><p className="card-index">平台形态</p><h3>{simulator.motionTitle.split("\n").map((line, index) => <span key={line}>{line}{index === 0 && <br />}</span>)}</h3></div>
                   <p className="card-copy">{simulator.motionCopy}</p>
                 </article>
-                <article className="bento-card bento-control">
-                  <div className="card-icon"><Cpu size={21} /></div>
+                <article className={`bento-card bento-control ${simulator.accentCard === "control" ? "bento-accent" : ""}`} data-card="control">
+                  <div className="card-icon"><ControlIcon size={21} /></div>
                   <div><p className="card-index">{simulator.controlLabel}</p><h3>{simulator.controlTitle}</h3></div>
                   <p className="card-copy">{simulator.controlCopy}</p>
                 </article>
-                <article className="bento-card bento-data">
-                  <div className="card-icon"><Network size={21} /></div>
+                <article className={`bento-card bento-data ${simulator.accentCard === "data" ? "bento-accent" : ""}`} data-card="data">
+                  <div className="card-icon"><DataIcon size={21} /></div>
                   <div><p className="card-index">{simulator.dataLabel}</p><h3>{simulator.dataTitle}</h3></div>
                   <p className="card-copy">{simulator.dataCopy}</p>
                   <div className="data-bars" aria-hidden="true"><i /><i /><i /><i /><i /></div>
                 </article>
-                <article className="bento-card bento-visual">
-                  <div className="card-icon"><Gauge size={21} /></div>
+                <article className={`bento-card bento-visual ${simulator.accentCard === "perception" ? "bento-accent" : ""}`} data-card="perception">
+                  <div className="card-icon"><PerceptionIcon size={21} /></div>
                   <div><p className="card-index">{simulator.perceptionLabel}</p><h3>{simulator.perceptionTitle}</h3></div>
                   <p className="card-copy">{simulator.perceptionCopy}</p>
                 </article>
@@ -258,7 +282,8 @@ export default function LandingPage() {
                 </article>
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -63,4 +63,16 @@ describe("SophiLab landing page", () => {
     expect(screen.getAllByRole("img", { name: "ProFab Logo" }).every((logo) => logo.getAttribute("src")?.includes("/images/profab.png"))).toBe(true);
     expect(screen.getAllByText("SophiLab")).toHaveLength(2);
   });
+
+  it("varies the right-hand accent-card positions for each simulator type", () => {
+    render(<LandingPage />);
+
+    const dynamic = screen.getByRole("region", { name: "动态汽车模拟器" });
+    const staticSimulator = screen.getByRole("region", { name: "静态汽车模拟器" });
+    const flight = screen.getByRole("region", { name: "飞行模拟器" });
+
+    expect(dynamic.querySelector('[data-card="data"]')).toHaveClass("bento-accent");
+    expect(staticSimulator.querySelector('[data-card="control"]')).toHaveClass("bento-accent");
+    expect(flight.querySelector('[data-card="perception"]')).toHaveClass("bento-accent");
+  });
 });
