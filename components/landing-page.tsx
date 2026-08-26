@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   ChevronRight,
   Cpu,
-  Crosshair,
   Gauge,
   Menu,
   MoveUpRight,
@@ -25,8 +24,10 @@ gsap.registerPlugin(ScrollTrigger);
 const heroImage = staticAssetPath("/images/simulator-loop-2x-optimized.gif");
 const dcsImage = staticAssetPath("/images/DCS.png");
 const simulatorImage = staticAssetPath("/images/sophilab-hero.png");
+const dynamicSimulatorGif = staticAssetPath("/images/动态模拟器-loop.gif");
 const staticCarImage = staticAssetPath("/images/静态模拟器.jpg");
 const flightSimulatorImage = staticAssetPath("/images/飞行模拟器.jpg");
+const profabLogo = staticAssetPath("/images/profab.png");
 
 const systems = [
   {
@@ -47,8 +48,8 @@ const simulatorGroups = [
   {
     number: "01",
     title: "动态汽车模拟器",
-    image: dcsImage,
-    motionTitle: "2-6自由度，\n精准复现",
+    image: dynamicSimulatorGif,
+    motionTitle: "动态座舱，\n高保真任务",
     motionCopy: "通过车辆动力学、运动平台与道路场景的实时闭环，复现加速、制动、转向与路面扰动。",
     controlLabel: "实时闭环",
     controlTitle: "车辆动力学与运动线索同步",
@@ -66,7 +67,7 @@ const simulatorGroups = [
     number: "02",
     title: "静态汽车模拟器",
     image: staticCarImage,
-    motionTitle: "静态座舱，\n高保真任务",
+    motionTitle: "6自由度，\n精准复现",
     motionCopy: "在稳定、可控的座舱环境中开展驾驶行为、交互界面与人因实验。",
     controlLabel: "任务编排",
     controlTitle: "道路场景与驾驶任务可复现",
@@ -184,7 +185,7 @@ export default function LandingPage() {
     <main ref={scope} className="site-shell">
       <header className="topbar">
         <a className="brand" href="#top" aria-label="SophiLab 首页" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true"><Crosshair size={18} /></span>
+          <img className="brand-logo" src={profabLogo} alt="ProFab Logo" />
           <span>SophiLab</span>
         </a>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="主导航">
@@ -316,7 +317,7 @@ export default function LandingPage() {
         <a className="button button-light" href="mailto:bobwu@profabx.com">联系我们 bobwu@profabx.com <ArrowUpRight size={18} /></a>
       </section>
 
-      <footer className="footer"><div className="brand"><span className="brand-mark"><Crosshair size={18} /></span><span>SophiLab</span></div><p>Motion simulation for academic research.</p><a href="#top">回到顶部 <ArrowUpRight size={15} /></a></footer>
+      <footer className="footer"><div className="brand"><img className="brand-logo" src={profabLogo} alt="ProFab Logo" /><span>SophiLab</span></div><p>Motion simulation for academic research.</p><a href="#top">回到顶部 <ArrowUpRight size={15} /></a></footer>
     </main>
   );
 }

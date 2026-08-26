@@ -47,16 +47,20 @@ describe("SophiLab landing page", () => {
     expect(screen.getByRole("heading", { name: /为科研而生的多场景模拟平台/ })).not.toHaveStyle({ opacity: "0" });
   });
 
-  it("labels the motion base as a configurable two-to-six degree-of-freedom platform", () => {
+  it("uses the requested simulator titles for the dynamic and static platforms", () => {
     render(<LandingPage />);
 
-    expect(screen.getByRole("heading", { name: /2-6自由度，精准复现/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /动态座舱，高保真任务/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /6自由度，精准复现/ })).toBeInTheDocument();
   });
 
-  it("moves the DCS image from the former homepage into the dynamic automobile group", () => {
+  it("uses the looped dynamic simulator GIF and supplied logo assets", () => {
     render(<LandingPage />);
 
     const dynamicGroup = screen.getByRole("heading", { name: "动态汽车模拟器" }).closest("section");
-    expect(dynamicGroup?.querySelector('img[alt="动态汽车模拟器 平台"]')?.getAttribute("src")).toContain("/images/DCS.png");
+    expect(dynamicGroup?.querySelector('img[alt="动态汽车模拟器 平台"]')?.getAttribute("src")).toContain("/images/动态模拟器-loop.gif");
+    expect(screen.getAllByRole("img", { name: "ProFab Logo" })).toHaveLength(2);
+    expect(screen.getAllByRole("img", { name: "ProFab Logo" }).every((logo) => logo.getAttribute("src")?.includes("/images/profab.png"))).toBe(true);
+    expect(screen.getAllByText("SophiLab")).toHaveLength(2);
   });
 });

@@ -45,3 +45,14 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { max-width: 1120px; margin: 0; font-si
 .lab-copy > p:not(.card-index) { max-width: 390px; margin: 13px 0 0; color: #b9c8d9; font-size: .86rem; line-height: 1.55; }
 .lab-copy a { margin-top: 16px; }
 @media (max-width: 780px) { .simulator-groups { gap: 3.75rem; }.simulator-group-heading { align-items: flex-start; flex-direction: column; gap: .35rem; }.bento-data .card-copy { font-size: .72rem; } }
+
+/* ProFab identity: one saturated Klein-blue accent throughout the page. */
+:root { --blue: #002fa7; }
+.brand-logo { width: 31px; height: 31px; object-fit: contain; flex: 0 0 auto; }
+.hero-intro, .overline, .section-heading .overline, .delivery .overline, .system-selector .overline, .simulator-group-heading p, .scene-info > span, .delivery-step > span, .system-choice span { color: var(--blue); }
+.marquee, .bento-data, .contact { background: var(--blue); }
+.delivery-step svg { color: var(--blue); }
+.motion-orbit { border-color: rgba(0, 47, 167, .42); }
+.motion-orbit::before, .motion-orbit::after, .motion-orbit span { border-color: rgba(0, 47, 167, .34); }
+.motion-orbit span:nth-child(1) { background: var(--blue); }
+.contact .overline, .contact > p:not(.overline), .bento-data .card-copy { color: white; }
