@@ -71,3 +71,8 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { max-width: 1120px; margin: 0; font-si
 .simulator-theme-static .bento-visual { background: #e4e8eb; }
 .simulator-theme-flight .bento-control { background: #c9d2da; }
 .simulator-theme-flight .bento-data { background: #dce2e7; }
+
+/* Only one hero GIF is rendered at a time; the replacement receives a short, calm fade-in. */
+.hero-visual-switch { animation: hero-media-enter .7s ease both; }
+@keyframes hero-media-enter { from { opacity: .18; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-visual-switch { animation: none; } }

@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import LandingPage from "../components/landing-page";
 
 describe("SophiLab landing page", () => {
@@ -13,10 +13,16 @@ describe("SophiLab landing page", () => {
     expect(screen.getByRole("heading", { name: "驾驶模拟" })).toBeInTheDocument();
   });
 
-  it("uses the simulator GIF in the hero and presents three simulator capability groups", () => {
+  it("switches between the existing and dynamic simulator GIFs without concurrent hero layers", () => {
+    vi.useFakeTimers();
     render(<LandingPage />);
 
-    expect(document.querySelector<HTMLElement>(".hero-visual")?.style.backgroundImage).toContain("/images/simulator-loop-2x-optimized.gif");
+    const heroVisual = document.querySelectorAll<HTMLElement>(".hero-visual");
+    expect(heroVisual).toHaveLength(1);
+    expect(heroVisual[0]?.style.backgroundImage).toContain("/images/simulator-loop-2x-optimized.gif");
+    act(() => vi.advanceTimersByTime(10_000));
+    expect(document.querySelector<HTMLElement>(".hero-visual")?.style.backgroundImage).toContain("/images/动态模拟器-loop.gif");
+    vi.useRealTimers();
     expect(screen.getByRole("heading", { name: "动态汽车模拟器" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "静态汽车模拟器" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "飞行模拟器" })).toBeInTheDocument();
@@ -29,7 +35,7 @@ describe("SophiLab landing page", () => {
     render(<LandingPage />);
 
     expect(screen.getByRole("button", { name: /紧凑型单人座舱/ }).style.backgroundImage).toContain("/images/05.jpg");
-    expect(screen.getByRole("button", { name: /全尺度研究舱/ }).style.backgroundImage).toContain("/images/03.jpg");
+    expect(screen.getByRole("button", { name: /全尺度研究舱/ }).style.backgroundImage).toContain("/images/cgi-dynamic-simulator.jpg");
     expect(screen.getByRole("button", { name: /联合实验平台/ }).style.backgroundImage).toContain("/images/04.jpg");
   });
 
@@ -54,11 +60,11 @@ describe("SophiLab landing page", () => {
     expect(screen.getByRole("heading", { name: /6自由度，精准复现/ })).toBeInTheDocument();
   });
 
-  it("uses the looped dynamic simulator GIF and supplied logo assets", () => {
+  it("uses a static CGI capture for the dynamic simulator card and supplied logo assets", () => {
     render(<LandingPage />);
 
     const dynamicGroup = screen.getByRole("heading", { name: "动态汽车模拟器" }).closest("section");
-    expect(dynamicGroup?.querySelector('img[alt="动态汽车模拟器 平台"]')?.getAttribute("src")).toContain("/images/动态模拟器-loop.gif");
+    expect(dynamicGroup?.querySelector('img[alt="动态汽车模拟器 平台"]')?.getAttribute("src")).toContain("/images/CGI动态模拟器.png");
     expect(screen.getAllByRole("img", { name: "ProFab Logo" })).toHaveLength(2);
     expect(screen.getAllByRole("img", { name: "ProFab Logo" }).every((logo) => logo.getAttribute("src")?.includes("/images/profab.png"))).toBe(true);
     expect(screen.getAllByText("SophiLab")).toHaveLength(2);

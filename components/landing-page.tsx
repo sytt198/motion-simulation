@@ -20,7 +20,7 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { staticAssetPath } from "../lib/static-asset-path";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -29,9 +29,12 @@ const heroImage = staticAssetPath("/images/simulator-loop-2x-optimized.gif");
 const dcsImage = staticAssetPath("/images/DCS.png");
 const simulatorImage = staticAssetPath("/images/sophilab-hero.png");
 const dynamicSimulatorGif = staticAssetPath("/images/动态模拟器-loop.gif");
+const cgiDynamicSimulatorImage = staticAssetPath("/images/CGI动态模拟器.png");
+const dynamicSimulatorStill = staticAssetPath("/images/cgi-dynamic-simulator.jpg");
 const staticCarImage = staticAssetPath("/images/静态模拟器.jpg");
 const flightSimulatorImage = staticAssetPath("/images/飞行模拟器.jpg");
 const profabLogo = staticAssetPath("/images/profab.png");
+const heroImages = [heroImage, dynamicSimulatorGif];
 
 const systems = [
   {
@@ -52,7 +55,7 @@ const simulatorGroups = [
   {
     number: "01",
     title: "动态汽车模拟器",
-    image: dynamicSimulatorGif,
+    image: cgiDynamicSimulatorImage,
     motionTitle: "动态座舱，\n高保真任务",
     motionCopy: "通过车辆动力学、运动平台与道路场景的实时闭环，复现加速、制动、转向与路面扰动。",
     controlLabel: "实时闭环",
@@ -123,7 +126,7 @@ const simulatorGroups = [
 const process = ["研究目标", "运动边界", "感知系统", "集成验证"];
 const platformChoices = [
   { title: "紧凑型单人座舱", description: "空间效率优先，快速进入研究。", image: staticAssetPath("/images/05.jpg"), position: "center" },
-  { title: "全尺度研究舱", description: "高保真任务与专业操纵界面。", image: staticAssetPath("/images/03.jpg"), position: "center" },
+  { title: "全尺度研究舱", description: "高保真任务与专业操纵界面。", image: dynamicSimulatorStill, position: "center" },
   { title: "联合实验平台", description: "面向人、车、机与环境的复杂协同。", image: staticAssetPath("/images/04.jpg"), position: "center 42%" },
 ];
 
@@ -131,6 +134,17 @@ export default function LandingPage() {
   const scope = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystem, setActiveSystem] = useState(0);
+  const [activeHeroImage, setActiveHeroImage] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rotation = window.setInterval(() => {
+      setActiveHeroImage((currentImage) => (currentImage + 1) % heroImages.length);
+    }, 10_000);
+
+    return () => window.clearInterval(rotation);
+  }, []);
 
   useGSAP(
     () => {
@@ -219,7 +233,7 @@ export default function LandingPage() {
       </header>
 
       <section id="top" className="hero section-pad">
-        <div className="hero-visual" style={{ backgroundImage: `url(${heroImage})` }} aria-hidden="true" />
+        <div key={heroImages[activeHeroImage]} className="hero-visual hero-visual-switch" style={{ backgroundImage: `url(${heroImages[activeHeroImage]})` }} aria-hidden="true" />
         <div className="hero-content">
           <p className="hero-reveal hero-intro">动态汽车 · 静态汽车 · 飞行模拟 / 高校实验室解决方案</p>
           <h1 className="hero-reveal">为科研而生的<br />多场景<span className="mobile-break"><br /></span>模拟平台</h1>
