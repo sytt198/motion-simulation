@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import LandingPage from "../components/landing-page";
 
@@ -11,6 +11,20 @@ describe("SophiLab landing page", () => {
     expect(screen.getByRole("link", { name: "联系我们 bobwu@profabx.com" })).toHaveAttribute("href", "mailto:bobwu@profabx.com");
     expect(screen.getByRole("heading", { name: "飞行模拟" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "驾驶模拟" })).toBeInTheDocument();
+  });
+
+  it("switches the complete page copy between Chinese and English", () => {
+    render(<LandingPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+
+    expect(screen.getByRole("heading", { name: /Simulation Platforms Built for Research/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Capabilities" })).toHaveAttribute("href", "#platforms");
+    expect(screen.getAllByRole("link", { name: "Contact us" }).some((link) => link.getAttribute("href") === "#contact")).toBe(true);
+    expect(screen.getByRole("link", { name: "Contact us bobwu@profabx.com" })).toHaveAttribute("href", "mailto:bobwu@profabx.com");
+
+    fireEvent.click(screen.getByRole("button", { name: "中文" }));
+    expect(screen.getByRole("heading", { name: /为科研而生的多场景模拟平台/ })).toBeInTheDocument();
   });
 
   it("switches between the existing and dynamic simulator GIFs without concurrent hero layers", () => {
